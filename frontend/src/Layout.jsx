@@ -1,5 +1,6 @@
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
+import SiteCredit from "./components/site-credit/SiteCredit";
 import AnnouncementBars from "./components/announcement-bar/AnnouncementBars";
 import SeoHead from "./components/seo/SeoHead";
 import Redirector from "./components/redirects/Redirector";
@@ -198,6 +199,7 @@ const Layout = () => {
                 <AnnouncementBars />
                 <Outlet context={{ setDetails: setDetails }} />
                 <Footer />
+                <SiteCredit editing={editing && !onAdminPage} token={editor ? editor.token : ""} />
             </div>
             {editor && !onAdminPage && (
                 <>

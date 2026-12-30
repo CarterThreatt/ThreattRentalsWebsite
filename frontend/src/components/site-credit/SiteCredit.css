@@ -1,0 +1,52 @@
+/* the small line under the footer: who built the site */
+.site-credit {
+    padding: 16px 22px;
+    border-top: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--soft, #6b6b6b);
+}
+
+.site-credit-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.site-credit a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-credit a:hover {
+    color: var(--ink, #1a1a1a);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* only while editing a page */
+.site-credit.is-hidden a {
+    opacity: 0.45;
+    text-decoration: line-through;
+}
+
+.site-credit-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border: 1px dashed var(--line, rgba(0, 0, 0, 0.2));
+    border-radius: 999px;
+    color: var(--ink, #1a1a1a);
+    cursor: pointer;
+}
+
+.site-credit-problem {
+    color: var(--bad, #b42318);
+}

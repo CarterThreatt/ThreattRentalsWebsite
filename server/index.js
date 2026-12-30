@@ -150,6 +150,7 @@ const describeChange = (req, path, body) => {
     if (first == "site-images") return ["Site Images", (item.replaced ? "Replaced " : "Uploaded ") + item.name];
     if (first == "settings" && second == "details") return ["Site Details", "Changed the phone, email or links"];
     if (first == "settings" && second == "privacy") return ["Legal Pages", "Changed the Legal page" + (item.effective ? " (effective " + item.effective + ")" : "")];
+    if (first == "settings" && second == "site-credit") return ["Page Text", (item.show ? "Showed" : "Hid") + " the “Website by Carter Threatt” line under the footer"];
     if (first == "settings" && second == "forms") return ["Form Settings", "Changed the " + (formNames[third] || third) + " form settings"];
     if (first == "messages" && method == "DELETE") return ["Messages", "Deleted a message from " + (item.name || "someone")];
     return null;
@@ -1706,6 +1707,29 @@ app.delete("/api/messages/:id", allow("forms"), async (req, res) => {
         return;
     }
     res.send(deleted);
+});
+
+// the "Website by Carter Threatt" line under the footer: on unless it's turned off.
+// Turned on and off with the switch on that line while editing a page (the same people who can edit page text).
+app.get("/api/settings/site-credit", async (req, res) => {
+    const setting = await Setting.findOne({ key: "site-credit" });
+    res.send({ show: setting ? setting.value.show !== false : true });
+});
+
+app.put("/api/settings/site-credit", allow("pages"), async (req, res) => {
+    const result = Joi.object({ show: Joi.boolean().required() }).validate(req.body, { stripUnknown: true });
+    if (result.error) {
+        res.status(400).send(result.error.details[0].message);
+        return;
+    }
+    let setting = await Setting.findOne({ key: "site-credit" });
+    if (!setting) {
+        setting = new Setting({ key: "site-credit" });
+    }
+    setting.value = { show: result.value.show };
+    setting.markModified("value");
+    await setting.save();
+    res.send(setting.value);
 });
 
 app.get("/api/settings/forms", allow("form-settings"), async (req, res) => {

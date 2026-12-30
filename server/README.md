@@ -11,7 +11,7 @@ Express + MongoDB API for the React site in `../frontend`. Express 5, cors, helm
 | `/api/announcements` | Announcement bars |
 | `/api/settings/details` | The phone, email, address and links used across the site (Site Details tab) |
 | `/api/content` | Words and photos changed with "Edit this page" |
-| `/api/forms/contact`, `/api/forms/alerts` | The contact form and availability alerts (saved as messages and emailed) |
+| `/api/forms/contact` | The contact form (saved as a message and emailed). Availability alerts go to Rafter instead: the address is on the Site Details tab |
 | `/api/health` | What Render checks to know the server is up |
 
 Anyone can `GET` what the site shows. Changes need a signed in admin with access to that part of the site.

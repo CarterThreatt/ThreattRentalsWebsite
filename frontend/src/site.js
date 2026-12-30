@@ -16,6 +16,8 @@ const site = {
     portal_url: "https://portal.threattrentals.com",
     // the application portal. Empty: Apply buttons open the Contact page with "Applying" picked
     apply_url: "",
+    // where the availability alerts form sends sign ups: the Threatt Rentals sign-up form in Rafter
+    rafter_signup: "https://app.rafterrentals.com/api/public/newsletter-forms/722f3c3d-b0c6-4128-9b25-88a63fdf4e21/subscribe",
     facebook: "",
     instagram: ""
 };

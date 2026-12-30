@@ -1,8 +1,6 @@
 import "./AlertsForm.css";
-import axios from "axios";
 import { useState } from "react";
-import { API_URL } from "../../config";
-import { serverMessage } from "../../api";
+import { useSite } from "../../site";
 import FormResult from "../form-result/FormResult";
 import Editable from "../editable/Editable";
 import Reveal from "../motion/Reveal";
@@ -10,10 +8,10 @@ import Reveal from "../motion/Reveal";
 const wants = ["Any home", "1 bedroom", "2 bedrooms", "3 or more bedrooms"];
 
 // "Get availability alerts": people leave their name and email to hear when a home opens up.
-// Each sign up is saved on the admin page's Messages tab and emailed to
-// the office, so nothing happens out of sight. The addresses and the confirmation email are set on
-// the admin page's Form Settings tab.
+// Each sign up goes to the Threatt Rentals sign-up form in Rafter. Its address is on the admin page's
+// Site Details tab. Rafter takes the name, email and phone; "Looking for" stays on the form but isn't sent.
 const AlertsForm = () => {
+    const site = useSite();
     const [values, setValues] = useState({ name: "", email: "", phone: "", topic: "", website: "" });
     const [errors, setErrors] = useState({});
     const [result, setResult] = useState({ type: "", text: "" });
@@ -42,10 +40,20 @@ const AlertsForm = () => {
         setSending(true);
         setResult({ type: "pending", text: "Signing you up..." });
         try {
-            await axios.post(API_URL + "/api/forms/alerts", values);
+            const response = await fetch(site.rafter_signup, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: values.name.trim(), email: values.email.trim(), phone: values.phone.trim(), website: values.website })
+            });
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
+                setResult({ type: "error", text: data.error || "Sorry, that didn’t go through. Please try again in a moment." });
+                setSending(false);
+                return;
+            }
             setSent(true);
         } catch (error) {
-            setResult({ type: "error", text: serverMessage(error, "Sorry, that didn’t go through. Please try again in a moment.").replace("The server said no: ", "") });
+            setResult({ type: "error", text: "Sorry, that didn’t go through. Please try again in a moment." });
         }
         setSending(false);
     };
@@ -62,7 +70,7 @@ const AlertsForm = () => {
                     {sent ? (
                         <div className="alerts-sent">
                             <h3>You’re on the list, {values.name.trim().split(" ")[0]}</h3>
-                            <p>We’ll email <b>{values.email.trim()}</b> when a home opens up.</p>
+                            <p>Check <b>{values.email.trim()}</b> for a link to confirm, and we’ll email you when a home opens up.</p>
                         </div>
                     ) : (
                         <form onSubmit={submit} noValidate>

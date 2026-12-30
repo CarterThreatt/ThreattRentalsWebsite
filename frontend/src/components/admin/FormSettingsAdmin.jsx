@@ -34,13 +34,13 @@ const FormSettingsAdmin = (props) => {
             <div className="admin-section-head">
                 <h2>Form Settings</h2>
             </div>
-            <p className="admin-hint">Where each form sends, and the email people get back. Click one to change it.</p>
+            <p className="admin-hint">Where each form sends, and the email people get back. Click one to change it. Availability alerts go to Rafter, set on the Site Details tab.</p>
             {settings && !mailReady && <p className="forms-warning">Email isn’t set up on the server yet, so form messages are only saved on the Messages tab. Add MAIL_USER and MAIL_PASS in Render to have them emailed too.</p>}
             {failed && <StatusMessage kind="error" title="The form settings did not load" text="Refresh the page to try again." />}
             {!settings && !failed && <StatusMessage kind="loading" title="Loading..." text="Getting the form settings." />}
             {settings && (
                 <div className="forms-settings">
-                    {Object.keys(formNames).map((form) => (
+                    {Object.keys(formNames).filter((form) => form != "alerts").map((form) => (
                         <FormSettings key={form} form={form} values={settings[form]} token={props.token} onSaved={(saved) => setSettings({ ...settings, [form]: saved })} />
                     ))}
                 </div>

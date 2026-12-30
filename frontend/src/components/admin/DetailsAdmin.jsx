@@ -17,6 +17,7 @@ const boxes = [
     ["area", "Area", "Where your homes are. Google reads this."],
     ["portal_url", "Tenant portal link", "Every Tenant portal button goes here. Empty hides those buttons."],
     ["apply_url", "Application link", "Where Apply buttons go, unless a home has its own link. Empty sends people to the Contact page with Applying picked."],
+    ["rafter_signup", "Availability alerts: Rafter sign-up form", "Where the availability alerts form sends people. In Rafter, it’s the web address after action= in the sign-up form’s code."],
     ["facebook", "Facebook link", "Optional. Shows in the footer."],
     ["instagram", "Instagram link", "Optional. Shows in the footer."]
 ];

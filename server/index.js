@@ -1344,6 +1344,8 @@ const defaultDetails = {
     portal_url: "https://portal.threattrentals.com",
     // empty: Apply buttons open the Contact page with "Applying" picked
     apply_url: "",
+    // the availability alerts form sends sign ups here: the Threatt Rentals sign-up form in Rafter
+    rafter_signup: "https://app.rafterrentals.com/api/public/newsletter-forms/722f3c3d-b0c6-4128-9b25-88a63fdf4e21/subscribe",
     facebook: "",
     instagram: ""
 };
@@ -1369,6 +1371,7 @@ app.put("/api/settings/details", allow("details"), async (req, res) => {
         area: Joi.string().trim().min(3).max(100).required().messages({ "string.empty": "Fill in the area you serve" }),
         portal_url: link("tenant portal link"),
         apply_url: link("application link"),
+        rafter_signup: Joi.string().trim().uri({ scheme: ["https"] }).max(400).messages({ "string.empty": "Fill in the Rafter sign-up form link", "string.uri": "The Rafter sign-up form link should be a full address starting with https://", "string.uriCustomScheme": "The Rafter sign-up form link should be a full address starting with https://" }),
         facebook: link("Facebook link"),
         instagram: link("Instagram link")
     }).validate(req.body, { stripUnknown: true });
@@ -1571,7 +1574,7 @@ app.post("/api/forms/contact", (req, res) => receiveForm(req, res, "contact",
     (value) => "Website message" + (value.topic ? " · " + value.topic : "") + " · " + value.name
 ));
 
-// availability alerts: people who want to hear when a home opens up (the old site's sign up never saved anywhere)
+// availability alerts: the website's form sends to Rafter now (Site Details tab), so new sign ups don't come here
 app.post("/api/forms/alerts", (req, res) => receiveForm(req, res, "alerts",
     Joi.object({
         name: nameRule,

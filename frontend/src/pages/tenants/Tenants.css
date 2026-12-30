@@ -1,0 +1,167 @@
+@import "../apply/Apply.css";
+
+/* the menu bar covers the top of the screen, so a link to a part of this page stops just under it */
+#tenants section[id] {
+    scroll-margin-top: 72px;
+}
+
+.tenants-repairs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+}
+
+.tenants-repairs h2 {
+    margin-bottom: 20px;
+    font-size: clamp(30px, 4vw, 54px);
+}
+
+.tenants-repairs .button-row {
+    margin-top: 28px;
+}
+
+/* the emergency number, big enough to tap from a phone */
+.tenants-emergency {
+    padding: clamp(28px, 4vw, 44px);
+    border-radius: var(--radius-panel);
+    background-color: #1c1a17;
+    color: #f6f0e3;
+}
+
+[data-theme="dark"] .tenants-emergency {
+    background-color: var(--mist-2);
+}
+
+.tenants-emergency h3 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing: -0.03em;
+}
+
+.tenants-emergency p {
+    margin: 10px 0 0;
+    color: #d9cfbc;
+}
+
+.tenants-phone {
+    display: inline-block;
+    margin: 22px 0 14px;
+    font: 800 clamp(31px, 3.9vw, 50px)/1 var(--font-display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    color: #e4d5b9;
+}
+
+.tenants-phone:hover {
+    color: #f6f0e3;
+}
+
+.tenants-emergency .tenants-911 {
+    padding-top: 16px;
+    border-top: 1px solid rgba(246, 240, 227, 0.2);
+    font-size: 15.5px;
+}
+
+@media (min-width: 900px) {
+    .tenants-repairs {
+        grid-template-columns: 7fr 6fr;
+        gap: 72px;
+        align-items: center;
+    }
+}
+
+.tenants-trouble {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: clamp(64px, 8vw, 104px);
+}
+
+.tenants-trouble h2 {
+    max-width: 10ch;
+    font-size: clamp(26px, 3vw, 40px);
+}
+
+@media (min-width: 900px) {
+    .tenants-trouble {
+        grid-template-columns: 5fr 7fr;
+        gap: 32px;
+    }
+}
+
+.tenants-question {
+    border-top: 1px solid var(--line);
+}
+
+.tenants-question:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.tenants-question h3 {
+    font: 600 18px/1.35 var(--font-sans);
+    letter-spacing: 0;
+}
+
+.tenants-question button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    padding: 19px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.tenants-question svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tenants-question.open svg {
+    transform: rotate(45deg);
+}
+
+/* the answer slides open */
+.tenants-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s;
+}
+
+.tenants-question.open .tenants-answer {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.tenants-answer > div {
+    overflow: hidden;
+}
+
+.tenants-answer p {
+    max-width: 38em;
+    margin: 0;
+    padding-bottom: 22px;
+    color: var(--body, #3a352d);
+}
+
+#tenants .info-card {
+    background-color: var(--mist-2);
+}
+
+[data-theme="light"] #tenants .info-card {
+    background-color: var(--mist);
+}
+
+#tenants .info-card a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

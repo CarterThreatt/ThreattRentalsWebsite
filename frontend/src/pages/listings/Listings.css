@@ -1,0 +1,17 @@
+.listings-empty h2 {
+    max-width: 16ch;
+    font-size: clamp(30px, 4vw, 54px);
+}
+
+.listings-empty .lead {
+    margin-top: 16px;
+}
+
+.listings-leased {
+    margin-top: clamp(64px, 8vw, 104px);
+}
+
+.listings-leased h2 {
+    margin-bottom: 26px;
+    font-size: clamp(24px, 2.6vw, 34px);
+}

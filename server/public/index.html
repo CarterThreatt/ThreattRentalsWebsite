@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Threatt Rentals</title>
+<link rel="icon" href="https://threattrentals.com/favicon-32.png">
+<style>
+:root{--black:#1C1A17;--cream:#F6F0E3;--khaki:#CDB78F}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Archivo,Arial,Helvetica,sans-serif;color:var(--cream);background:var(--black);
+  display:flex;flex-direction:column;min-height:100vh;-webkit-font-smoothing:antialiased}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.card{max-width:560px;width:100%}
+.logo{width:min(260px,70vw);height:auto;margin-bottom:40px}
+h1{font-weight:800;font-size:clamp(30px,6vw,42px);letter-spacing:-.02em;margin:0 0 14px}
+p{color:#D9CFBC;line-height:1.6;font-size:17px;margin:0 0 30px;max-width:460px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none}
+.btn.main{background:var(--cream);color:var(--black)}
+.btn.ghost{color:var(--cream);border:1px solid rgba(246,240,227,.4)}
+.btn.ghost:hover{border-color:var(--cream)}
+.status{margin-top:40px;font-size:14px;color:#A89C86}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--khaki);margin-right:8px;vertical-align:1px}
+footer{padding:22px 24px 28px;text-align:center;font-size:13px;color:#A89C86}
+footer a{color:#D9CFBC;text-decoration:none}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <img class="logo" src="/images/site-logo-white-email.png" alt="Threatt Rentals">
+    <h1>Behind the scenes</h1>
+    <p>This is the server that holds the homes, photos and words you see on the Threatt Rentals website. There's nothing to browse here, but the homes are just a click away.</p>
+    <div class="buttons">
+      <a class="btn main" href="https://threattrentals.com/listings">See homes</a>
+      <a class="btn ghost" href="https://threattrentals.com/">Visit our website</a>
+    </div>
+    <div class="status"><span class="dot"></span>All systems running</div>
+  </div>
+</main>
+<footer>
+  &copy; <span id="year">2026</span> Threatt Rentals, LLC. All rights reserved.
+  <a href="https://threattrentals.com/admin">Admin</a>
+</footer>
+<script src="/landing.js"></script>
+</body>
+</html>

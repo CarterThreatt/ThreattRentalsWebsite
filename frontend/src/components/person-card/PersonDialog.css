@@ -1,0 +1,40 @@
+.person-dialog img {
+    display: block;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    margin: 0 0 18px;
+    border-radius: 18px;
+}
+
+.person-dialog p {
+    margin: 0 0 14px;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--body, #45505c);
+}
+
+.person-dialog-soon {
+    font-style: italic;
+}
+
+/* the small photo opens the big viewer */
+.person-dialog-photo {
+    display: block;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: none;
+    cursor: zoom-in;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.person-dialog-photo:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 24px rgba(21, 34, 47, 0.18);
+}
+
+.person-dialog-photo img {
+    margin: 0;
+}

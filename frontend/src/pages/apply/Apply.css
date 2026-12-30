@@ -1,0 +1,100 @@
+/* the steps: they really do happen in this order, so they're numbered */
+.apply-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.apply-steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px 32px;
+    padding: 28px 0 30px 64px;
+    border-top: 1px solid var(--line);
+    counter-increment: step;
+}
+
+.apply-steps li:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.apply-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 26px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #cdb78f;
+    font: 700 18px/1 var(--font-display);
+    color: #1c1a17;
+}
+
+.apply-steps h3 {
+    font-size: clamp(21px, 2.2vw, 28px);
+    letter-spacing: -0.03em;
+}
+
+.apply-steps p {
+    max-width: 38em;
+    margin: 0;
+    font-size: 17.5px;
+    color: var(--body, #3a352d);
+}
+
+@media (min-width: 860px) {
+    .apply-steps li {
+        grid-template-columns: 5fr 7fr;
+        padding-left: 88px;
+    }
+}
+
+.apply-fair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.apply-fair-mark {
+    width: 72px;
+    height: 72px;
+    color: var(--ink);
+}
+
+.apply-fair h2 {
+    margin-bottom: 14px;
+    font-size: clamp(24px, 2.8vw, 36px);
+}
+
+@media (min-width: 700px) {
+    .apply-fair {
+        grid-template-columns: auto 1fr;
+        gap: 36px;
+    }
+}
+
+/* the lists in the requirement cards */
+.info-card ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.info-card li {
+    margin-bottom: 10px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--body, #3a352d);
+}
+
+.info-card li:last-child {
+    margin-bottom: 0;
+}
+
+.info-card li::marker {
+    color: var(--burlap);
+}

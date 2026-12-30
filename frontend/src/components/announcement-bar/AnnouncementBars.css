@@ -1,0 +1,82 @@
+.bar {
+    color: #1c1a17;
+}
+
+.bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+.bar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.bar-title svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+}
+
+.bar-details {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.bar-button {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 7px;
+    background-color: #1c1a17;
+    color: #f6f0e3;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s;
+}
+
+.bar-button:hover {
+    transform: translateY(-1px);
+}
+
+/* the themes: the five brand colors. Black is a shade lighter so it stands apart from the black menu bar. */
+.bar-black { background-color: #2b2823; color: #f6f0e3; }
+.bar-cream { background-color: #f6f0e3; }
+.bar-tan { background-color: #e4d5b9; }
+.bar-khaki { background-color: #cdb78f; }
+.bar-burlap { background-color: #b79d72; }
+
+.bar-black .bar-button { background-color: #e4d5b9; color: #1c1a17; }
+
+/* phones: a touch smaller so a bar doesn't take over the screen */
+@media (max-width: 759px) {
+    .bar-title,
+    .bar-details {
+        font-size: 15px;
+    }
+
+    .bar-button {
+        font-size: 14px;
+    }
+}
+
+/* on computers the details sit between the title and the button with a thin line before them */
+@media (min-width: 760px) {
+    .bar-details {
+        padding-left: 14px;
+        border-left: 1px solid currentColor;
+    }
+}

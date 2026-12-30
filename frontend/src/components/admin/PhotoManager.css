@@ -1,0 +1,224 @@
+.photo-drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 30px 20px;
+    border: 2px dashed var(--lilac-line);
+    border-radius: 18px;
+    background-color: var(--lavender);
+    text-align: center;
+    color: var(--soft);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.photo-drop strong {
+    font-weight: 500;
+    color: var(--purple-text, var(--purple-deep));
+}
+
+.photo-drop:hover,
+.photo-drop.dragging {
+    border-color: var(--purple);
+    background-color: var(--lavender-2);
+}
+
+.photo-drop.busy {
+    cursor: progress;
+    opacity: 0.75;
+}
+
+.photo-drop-icon {
+    font-size: 26px;
+    color: var(--purple-text, var(--purple));
+}
+
+/* the real file box is hidden, the whole box is what gets clicked */
+.photo-drop input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.photo-manager-count {
+    margin: 18px 0 10px;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+
+.photo-manager-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.photo-manager-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background-color: var(--lavender-2);
+}
+
+.photo-manager-item.is-cover {
+    border-color: var(--purple);
+}
+
+.photo-manager-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.photo-manager-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--purple);
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.photo-manager-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    background-color: var(--surface, #ffffff);
+}
+
+.photo-manager-buttons .admin-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+@media (min-width: 640px) {
+    .photo-manager-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- cover preview: the same card as the Photo Galleries page, at its real size ---------- */
+.pm-preview {
+    margin: 18px 0 6px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background-color: var(--lavender);
+}
+
+.pm-preview-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple-text, var(--purple-deep));
+}
+
+.pm-preview-hint {
+    margin: 4px 0 12px;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.pm-preview-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.pm-card {
+    width: 360px;
+    max-width: 78vw;
+    pointer-events: none;
+}
+
+.pm-card .gallery-card-text h2 {
+    font-size: 24px;
+}
+
+.pm-filter {
+    margin-top: 16px;
+}
+
+.pm-hint {
+    margin: 4px 0 10px;
+    font-size: 13px;
+    color: var(--soft);
+}
+
+/* ★ Cover on each photo */
+.pm-picks {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    display: flex;
+    gap: 5px;
+}
+
+.pm-pick {
+    padding: 4px 9px;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.92);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(12, 20, 28, 0.18);
+}
+
+.pm-pick:hover {
+    background-color: var(--surface, #ffffff);
+}
+
+.pm-pick.is-on {
+    background-color: var(--purple);
+    color: #ffffff;
+}
+
+.photo-manager-item {
+    cursor: grab;
+}
+
+.photo-manager-item.is-dragging {
+    opacity: 0.4;
+}
+
+.photo-manager-buttons .sa-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+}
+
+.pm-card-wrap {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.pm-focus {
+    pointer-events: auto;
+}
+
+.pm-has-focus {
+    border-color: var(--purple);
+    color: var(--purple-text, var(--purple-deep));
+}

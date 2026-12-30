@@ -1,0 +1,33 @@
+/* Never stretched. At 13.34% of its width all of the artwork shows; any taller (on phones) cuts off the left side.
+   Never make it shorter than that, or the top of the field gets cut off. */
+.field-rows {
+    display: block;
+    width: 100%;
+    height: max(96px, 13.34vw);
+    pointer-events: none;
+}
+
+/* the color sets from the brand's own files: tan, and black and tan */
+.rows-day {
+    --ground: #e4d5b9;
+    --row-a: #cdb78f;
+    --row-b: #b79d72;
+}
+
+.rows-night,
+[data-theme="dark"] .rows-day {
+    --ground: #1c1a17;
+    --row-a: #b79d72;
+    --row-b: #cdb78f;
+}
+
+.rows-ground { fill: var(--ground); }
+.rows-a { fill: var(--row-a); }
+.rows-b { fill: var(--row-b); }
+
+/* tan in dark mode too, for scenes that are always daytime (the homepage's sunrise) */
+.rows-tan {
+    --ground: #e4d5b9;
+    --row-a: #cdb78f;
+    --row-b: #b79d72;
+}

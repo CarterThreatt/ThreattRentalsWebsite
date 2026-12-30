@@ -1,0 +1,18 @@
+/* Black on every page, with the cream logo. It stays at the top as you scroll. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: #1c1a17;
+    color: #f6f0e3;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1284px;
+    height: 72px;
+    margin: 0 auto;
+    padding: 0 22px;
+}

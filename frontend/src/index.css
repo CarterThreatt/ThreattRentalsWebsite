@@ -1,0 +1,444 @@
+/* Generic styles only. Each page and component has its own css file next to it. */
+
+/* Brand (from the Threatt Rentals Brand Guidelines): one typeface, Archivo, with the wide "Archivo Expanded"
+   for headlines and phone numbers. Black #1C1A17 and Cream #F6F0E3 do most of the work; Soft tan #E4D5B9,
+   Khaki #CDB78F and Burlap #B79D72 add warmth. Words are black on white, cream or tan, or cream on black,
+   never khaki or burlap on a light background. Headlines are in sentence case, lined up on the left.
+   Some names below (navy, blue, purple) were first written for the other sites built this way;
+   they all point at the Threatt Rentals colors now.
+   The font files are in public/fonts and are named in public/index.html. */
+
+:root {
+    /* the five brand colors */
+    --black: #1c1a17;
+    --cream: #f6f0e3;
+    --soft-tan: #e4d5b9;
+    --khaki: #cdb78f;
+    --burlap: #b79d72;
+
+    /* words, titles and dark bands */
+    --ink: #1c1a17;
+    /* words on buttons that stay light in dark mode too */
+    --on-white: #1c1a17;
+    --navy: #1c1a17;
+    --navy-deep: #100f0d;
+    /* links, buttons and anything you click: black here, soft tan in dark mode */
+    --blue: #1c1a17;
+    --blue-deep: #3a352d;
+    --grey: #cdb78f;
+
+    /* cream: the quiet bands */
+    --mist: #f6f0e3;
+    --mist-2: #efe6d3;
+    /* quieter words (dark enough to read on cream) */
+    --soft: #625a4c;
+    --line: #e4d5b9;
+    /* soft tints for panels and cards */
+    --tint: #f6f0e3;
+    --tint-navy: #efe6d3;
+    --tint-blue: #f6f0e3;
+    --tint-grey: #f6f0e3;
+
+    /* the names the shared components were first written with */
+    --purple: var(--navy);
+    --purple-deep: var(--navy-deep);
+    --cyan: var(--burlap);
+    --cyan-deep: var(--blue-deep);
+    --tint-purple: var(--tint-navy);
+    --tint-cyan: var(--tint-grey);
+    --lavender: var(--mist);
+    --lavender-2: var(--mist-2);
+    --lilac-line: var(--line);
+    --plum: var(--ink);
+    --plum-deep: #100f0d;
+
+    --font-display: "Archivo Expanded", "Archivo", Arial, Helvetica, sans-serif;
+    --font-sans: "Archivo", Arial, Helvetica, sans-serif;
+    --font-serif: var(--font-display);
+
+    --radius-photo: 12px;
+    --radius-card: 12px;
+    --radius-panel: 16px;
+    --gap: 14px;
+    --space: clamp(72px, 9vw, 128px);
+
+    /* tells the browser this site has its own light and dark looks */
+    color-scheme: light;
+}
+
+/* ---------- Dark mode ----------
+   src/theme.js puts data-theme="dark" on the page when the visitor picks Dark in the footer,
+   or picks Auto and their phone or computer is in dark mode.
+   The colors above get dark versions here. The other names below are only set in dark mode;
+   in light mode each css file falls back to its own original color, written right after the name,
+   like var(--surface, #ffffff). To change a dark color, change it here. */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* the page, the quiet bands and the footer: the brand's black, never pure black */
+    --mist: #1c1a17;
+    --mist-2: #2b2823;
+    --line: #3a352d;
+    --line-soft: #2b2823;
+    --line-strong: #4d463b;
+    --outline: rgba(246, 240, 227, 0.26);
+
+    /* the panels and cards, and the darkest bands */
+    --surface: #23201c;
+    --night: #12110f;
+
+    --tint: #2b2823;
+    --tint-navy: #2b2823;
+    --tint-blue: #2b2823;
+    --tint-grey: #2b2823;
+    --tint-purple: var(--tint-navy);
+    --tint-cyan: var(--tint-grey);
+    --tint-2: #3a352d;
+    --switch-off: #4d463b;
+    --logo-tile: #f6f0e3;
+
+    /* buttons and links turn soft tan, with black words on them */
+    --blue: #e4d5b9;
+    --blue-deep: #f6f0e3;
+
+    /* words */
+    --ink: #f6f0e3;
+    --soft: #b5a991;
+    --body: #ded3bf;
+    --nav-text: rgba(246, 240, 227, 0.86);
+    --purple-text: #e4d5b9;
+    --blue-text: #e4d5b9;
+    --cyan-text: #cdb78f;
+
+    /* good, warning, and problem messages */
+    --ok: #a9cf9a;
+    --ok-bg: #20301b;
+    --ok-line: #41593a;
+    --bad: #ffab9e;
+    --bad-bg: #3a1d18;
+    --bad-line: #6e382e;
+    --warn: #f0cd84;
+    --warn-bg: #33290f;
+    --warn-line: #6b5726;
+}
+
+/* the logo: the white one shows only in dark mode (header and footer) */
+.logo-dark,
+[data-theme="dark"] .logo-light {
+    display: none !important;
+}
+
+[data-theme="dark"] .logo-dark {
+    display: block !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ink);
+    /* the page is white; the top of each page, the quiet bands and the footer are cream */
+    background-color: var(--surface, #ffffff);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page {
+    flex-grow: 1;
+    /* clip, not hidden: hidden would stop the home page's walkthrough from staying pinned while you scroll */
+    overflow-x: clip;
+}
+
+/* Headlines: Archivo Expanded ExtraBold, tight, in sentence case */
+h1, h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+}
+
+h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* a phone number never breaks onto two lines */
+a[href^="tel:"] {
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* The width every band of content lines up to */
+.inner {
+    max-width: 1284px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* Padding shared by every band of content on every page */
+.content-section {
+    padding: var(--space) 0;
+}
+
+/* Bands run the full width of the page, flat. alt bands are cream,
+   dark ones black. (.panel is the rounded white box used on the admin page.) */
+.panel {
+    margin: var(--gap) var(--gap) 0;
+    border-radius: var(--radius-panel);
+    background-color: var(--surface, #ffffff);
+}
+
+.content-section-alt {
+    background-color: var(--mist);
+}
+
+.content-section-dark {
+    background-color: var(--night, #1c1a17);
+    color: #ffffff;
+}
+
+/* a short line of context above a page's title (sentence case, never shouting) */
+.eyebrow {
+    margin: 0 0 14px;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--blue-text, var(--blue));
+}
+
+.lead {
+    margin: 0;
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.6;
+    color: var(--soft);
+}
+
+.content-section-dark .lead {
+    color: #d9cfbc;
+}
+
+.content-section-dark .eyebrow {
+    color: var(--cyan-text, var(--cyan));
+}
+
+.centered {
+    text-align: center;
+}
+
+.no-results {
+    text-align: center;
+    color: var(--soft);
+}
+
+/* grids for cards: 1 column on phones, more on bigger screens */
+.grid-2, .grid-3, .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 760px) {
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* a photo that fills a banner or card behind its words (SmartImage keeps its focus box in view) */
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.not-found-buttons {
+    margin-top: 28px;
+}
+
+/* paragraphs that can be edited on the site lose their classes when saved,
+   so the box around them gives them the big "lead" look instead */
+.rich-lead p {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--soft);
+}
+
+.rich-lead p + p {
+    margin-top: 18px;
+}
+
+.rich-lead a {
+    color: var(--blue-text, var(--blue));
+    text-decoration: underline;
+}
+
+/* the empty space while an old address is being redirected */
+.not-found-waiting {
+    min-height: 70vh;
+}
+
+/* ---------- shared pieces for the program pages ---------- */
+
+/* long paragraphs (also inside Editable rich boxes, which lose their classes when saved) */
+.prose {
+    max-width: 68ch;
+}
+
+.prose p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 1.72;
+    color: var(--soft);
+}
+
+.prose p:last-child {
+    margin-bottom: 0;
+}
+
+/* in a longer passage, the first paragraph reads as the headline sentence and the rest support it */
+.prose > p:first-child:not(:only-child) {
+    margin-bottom: 24px;
+    font-size: clamp(19px, 1.7vw, 22px);
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.prose a {
+    color: var(--blue-text, var(--blue));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.prose strong,
+.prose b {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* a block for each option, like the application requirements: a quiet panel, no border or shadow */
+.info-card {
+    padding: 34px 30px 32px;
+    border-radius: var(--radius-card);
+    background-color: var(--mist);
+}
+
+.content-section-alt .info-card {
+    background-color: var(--surface, #ffffff);
+}
+
+.info-card h3 {
+    margin-bottom: 12px;
+    font-size: 21px;
+    color: var(--ink);
+}
+
+.info-card p {
+    margin: 0 0 12px;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--soft);
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+.info-card-note {
+    font-weight: 700;
+    color: var(--blue-text, var(--blue)) !important;
+}
+
+/* a link styled as a button, for addresses outside this site */
+a.button {
+    text-align: center;
+}
+
+/* there for Google and screen readers, but not shown (like the homepage's title over its video) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* the admin screens stay on the plain page background */
+.content-section-alt.admin-page {
+    background-color: transparent;
+}
+
+/* a short line on a dark panel that links somewhere, like "Tenant portal ↗" */
+.out-arrow {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.85em;
+}

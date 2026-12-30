@@ -1,0 +1,341 @@
+/* ---------- the photos at the top ---------- */
+
+.listing-top {
+    padding: 28px 0 0;
+}
+
+.listing-back {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-weight: 600;
+    color: var(--blue-text, var(--blue));
+}
+
+.listing-back:hover {
+    text-decoration: underline;
+}
+
+.listing-photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.listing-photo {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: var(--radius-photo);
+    background-color: var(--mist-2);
+    cursor: zoom-in;
+}
+
+.listing-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.listing-photo:hover img {
+    transform: scale(1.03);
+}
+
+.listing-photo-main {
+    aspect-ratio: 16 / 10;
+}
+
+/* phones: just the big photo; the rest are in the viewer */
+.listing-photo:not(.listing-photo-main) {
+    display: none;
+}
+
+.listing-photo-more {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(28, 26, 23, 0.55);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.listing-photos-all {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f6f0e3;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--on-white);
+    cursor: pointer;
+}
+
+/* computers: the big photo with up to four small ones beside it */
+@media (min-width: 900px) {
+    .listing-photos.count-2,
+    .listing-photos.count-3,
+    .listing-photos.count-4,
+    .listing-photos.count-5 {
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        height: min(560px, 46vw);
+    }
+
+    .listing-photos.count-2 {
+        grid-template-columns: 1.6fr 1fr;
+    }
+
+    .listing-photos.count-3 {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .listing-photo:not(.listing-photo-main) {
+        display: block;
+    }
+
+    .listing-photos:not(.count-0):not(.count-1) .listing-photo-main {
+        grid-row: 1 / 3;
+        aspect-ratio: auto;
+    }
+
+    .listing-photos.count-2 .listing-photo:nth-child(2) {
+        grid-row: 1 / 3;
+    }
+
+    .listing-photos.count-0 .listing-photo-main,
+    .listing-photos.count-1 .listing-photo-main {
+        aspect-ratio: 21 / 9;
+    }
+}
+
+/* ---------- the details ---------- */
+
+.listing-grid-detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+}
+
+.listing-main h1 {
+    margin: 14px 0 8px;
+    font-size: clamp(34px, 5vw, 64px);
+}
+
+.listing-address {
+    margin: 0;
+    font-size: 18px;
+    color: var(--soft);
+}
+
+.listing-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+}
+
+.listing-facts span {
+    padding: 9px 15px;
+    border-radius: 7px;
+    background-color: var(--tint);
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.listing-summary {
+    margin-top: 28px;
+    color: var(--ink);
+}
+
+.listing-description {
+    margin-top: 22px;
+}
+
+.listing-block {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+}
+
+.listing-block h2 {
+    margin-bottom: 16px;
+    font-size: 24px;
+}
+
+.listing-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.listing-features li {
+    position: relative;
+    padding-left: 28px;
+    color: var(--soft);
+}
+
+.listing-features li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 12px;
+    height: 7px;
+    border-left: 2.5px solid var(--blue);
+    border-bottom: 2.5px solid var(--blue);
+    transform: rotate(-45deg);
+}
+
+@media (min-width: 640px) {
+    .listing-features {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.listing-notes {
+    display: grid;
+    gap: 24px;
+}
+
+.listing-notes h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.listing-notes p {
+    margin: 0;
+    color: var(--soft);
+}
+
+/* ---------- the box beside it: rent and Apply ---------- */
+
+.listing-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.listing-card-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border-radius: var(--radius-card);
+    background-color: var(--tint);
+}
+
+.listing-side-rent {
+    margin: 0;
+    font: 800 40px/1 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+}
+
+.listing-side-rent small {
+    font: 400 16px/1 var(--font-sans);
+    letter-spacing: 0;
+    color: var(--soft);
+}
+
+.listing-side-line {
+    margin: 0 0 6px;
+    color: var(--soft);
+}
+
+.listing-card-side .button {
+    width: 100%;
+}
+
+.listing-side-note,
+.listing-side-note p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--soft);
+}
+
+.listing-side-link {
+    font-weight: 700;
+    color: var(--blue-text, var(--blue));
+}
+
+.listing-side-link:hover {
+    text-decoration: underline;
+}
+
+.listing-side-ask {
+    padding: 22px 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+}
+
+.listing-side-ask p {
+    margin: 0 0 4px;
+}
+
+.listing-side-ask a {
+    color: var(--blue-text, var(--blue));
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.listing-side-ask .listing-side-phone {
+    display: block;
+    margin: 2px 0 10px;
+    font: 700 23px/1.2 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.listing-fair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.listing-fair .equal-housing {
+    width: 26px;
+    height: 26px;
+}
+
+@media (min-width: 960px) {
+    .listing-grid-detail {
+        grid-template-columns: 1fr 360px;
+        gap: 64px;
+    }
+
+    .listing-side {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+    }
+}
+
+.listing-missing h1 {
+    margin-bottom: 14px;
+    font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.listing-missing .button-row {
+    margin-top: 26px;
+}

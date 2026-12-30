@@ -1,0 +1,102 @@
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.contact-card {
+    padding: 30px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-photo);
+    background-color: var(--surface, #ffffff);
+}
+
+.contact-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 16px;
+}
+
+.contact-optional {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--soft);
+}
+
+/* the box for spam bots stays off screen */
+.contact-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+}
+
+.contact-sent {
+    padding: 12px 0;
+}
+
+.contact-sent h2 {
+    margin-bottom: 10px;
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.contact-sent p {
+    margin: 0 0 24px;
+    line-height: 1.7;
+    color: var(--soft);
+}
+
+.contact-side {
+    display: grid;
+    gap: 30px;
+}
+
+.contact-side h2 {
+    margin-bottom: 6px;
+    font: 600 17px/1.3 var(--font-sans);
+    letter-spacing: 0;
+}
+
+.contact-side p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--body, #3a352d);
+}
+
+.contact-side p a {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-phone {
+    display: block;
+    margin-bottom: 6px;
+    font: 800 clamp(29px, 2.7vw, 36px)/1.1 var(--font-display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .contact-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-card {
+        padding: 36px 34px;
+    }
+}
+
+@media (min-width: 1000px) {
+    .contact-grid {
+        grid-template-columns: 1fr 340px;
+        gap: 72px;
+    }
+
+    .contact-side {
+        padding-top: 8px;
+    }
+}

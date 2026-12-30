@@ -1,0 +1,25 @@
+/* the top of each page: cream, a big title on the left, and the field rows along the bottom */
+.page-hero {
+    background-color: var(--mist);
+    overflow: hidden;
+}
+
+.page-hero-text {
+    padding-top: clamp(56px, 7vw, 100px);
+    padding-bottom: clamp(36px, 4vw, 56px);
+}
+
+.page-hero h1 {
+    max-width: 15ch;
+    font-size: clamp(36px, 5.6vw, 76px);
+}
+
+.page-hero-intro {
+    max-width: 36em;
+    margin-top: 22px;
+    color: var(--body, #3a352d);
+}
+
+.page-hero .button-row {
+    margin-top: 30px;
+}
